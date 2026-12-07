@@ -1,0 +1,6 @@
+{
+  "name": "CloudQuest — OJT Arena",
+  "description": "NSQF Level 6 (SSC/Q8302) 17-module interactive Cloud Engineering OJT assessment hub and quiz arena.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

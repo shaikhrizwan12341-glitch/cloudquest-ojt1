@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-navy: #070B19;
+  --color-deep-purple: #2D1B69;
+  --color-on-deep-purple: #E7DEFF;
+  --color-glowing-cyan: #00E5FF;
+  --color-on-glowing-cyan: #001F24;
+  --color-cyan-tint: #00363D;
+  --color-on-cyan-tint: #9CF0FF;
+  --color-purple-tint: #1E055A;
+  --color-surface: #0F1426;
+  --color-surface-container: #171B2A;
+  --color-surface-container-high: #22273B;
+  --color-on-surface: #F6FDFF;
+  --color-on-surface-variant: #BAC9CC;
+  --color-outline: #526164;
+  --color-outline-variant: #253335;
+  --color-success: #4EDEA3;
+  --color-on-success: #002113;
+  --color-success-container: #003824;
+  --color-on-success-container: #6FFBBE;
+  --color-warning: #FFB95F;
+  --color-on-warning: #2A1700;
+  --color-warning-container: #472A00;
+  --color-on-warning-container: #FFDDB8;
+  --color-error: #FFB4AB;
+  --color-on-error: #410002;
+  --color-error-container: #690005;
+  --color-on-error-container: #FFDAD6;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Space Grotesk", sans-serif;
+  --font-body: "Ubuntu", sans-serif;
+  --font-label: "Ubuntu", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
