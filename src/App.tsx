@@ -8,7 +8,6 @@ import { useAssessmentStore } from './hooks/useAssessmentStore';
 import { useHashRoute } from './hooks/useHashRoute';
 import { recordResultToGoogleSheets } from './services/sheetsSync';
 import type { ModuleAttempt } from './types/assessment';
-import { downloadStandaloneHtml } from './utils/exportStandaloneHtml';
 
 export default function App() {
   const { route, navigate } = useHashRoute();
@@ -24,6 +23,12 @@ export default function App() {
   const [nameGateAlert, setNameGateAlert] = useState<string | null>(null);
 
   const completedCount = Object.keys(attempts).length;
+
+  const handleExportStandalone = useCallback(() => {
+    void import('./utils/exportStandaloneHtml').then(({ downloadStandaloneHtml }) => {
+      downloadStandaloneHtml();
+    });
+  }, []);
 
   const handleLaunchModule = useCallback(
     (moduleId: number) => {
@@ -117,7 +122,7 @@ export default function App() {
         studentName={studentName}
         onNavigate={navigate}
         onLaunchNext={handleLaunchNext}
-        onExportStandalone={downloadStandaloneHtml}
+        onExportStandalone={handleExportStandalone}
       />
 
       {route.page === 'home' && (
@@ -127,7 +132,7 @@ export default function App() {
           attempts={attempts}
           onLaunchModule={handleLaunchModule}
           onViewResult={(id) => navigate(`#/result/${id}`)}
-          onExportStandalone={downloadStandaloneHtml}
+          onExportStandalone={handleExportStandalone}
           onClearProgress={clearAttempts}
           nameGateAlert={nameGateAlert}
           onClearNameGateAlert={() => setNameGateAlert(null)}

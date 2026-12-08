@@ -157,12 +157,36 @@ export function buildStandaloneHtmlString(): string {
     }
 
     async function sendToSheets(payload, modId) {
+      const body = JSON.stringify(payload);
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          redirect: 'follow',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body
+        });
+        if (res.ok) {
+          if (state.attempts[modId]) {
+            state.attempts[modId].syncStatus = 'recorded';
+            saveState();
+            render();
+          }
+          return;
+        }
+      } catch {}
+
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
+          credentials: 'omit',
+          redirect: 'follow',
+          keepalive: true,
           headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify(payload)
+          body
         });
         if (state.attempts[modId]) {
           state.attempts[modId].syncStatus = 'recorded';
